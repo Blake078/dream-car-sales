@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream Car Sales | Quality Vehicles in Zimbabwe</title>
+  <meta name="description" content="Browse quality new and used vehicles at Dream Car Sales. Clear USD prices, full specifications and instant WhatsApp enquiries.">
+  <meta name="theme-color" content="#001c47">
+  <meta property="og:title" content="Dream Car Sales | Quality Vehicles in Zimbabwe">
+  <meta property="og:description" content="Browse quality new and used vehicles at Dream Car Sales. Clear USD prices, full specifications and instant WhatsApp enquiries.">
+  <meta property="og:image" content="assets/images/og-image.png">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo" id="hero-bg" role="img" aria-label="Dream Car Sales showroom"></div>
+      <div class="hero-shade"></div>
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span>Drive your dream</span><i aria-hidden="true"></i></div>
+          <h1><span id="hero-title">Premium Cars.</span> <em id="hero-title-2">Better Deals.</em></h1>
+          <p id="hero-subtitle">Discover a wide range of quality new and pre-owned vehicles at unbeatable prices.</p>
+          <div class="hero-cta">
+            <a class="btn btn-blue btn-lg" href="inventory.html">Browse Our Stock <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="about.html">Learn More <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+          </div>
+        </div>
+        <ul class="trust-strip" aria-label="Why choose us">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><strong>Trusted Dealer</strong><span>Buy with confidence</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4l2-5q.5-1 2-1h8q1.5 0 2 1l2 5v4"/><path d="M3 13h18v4H3z"/><circle cx="7" cy="15" r=".6"/><circle cx="17" cy="15" r=".6"/><path d="M5 17v2M19 17v2"/></svg><div><strong>Wide Selection</strong><span>All makes &amp; models</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l4-3 4 1 3-2 4 2 5-1"/><path d="M6 9v7l4 3 2-1 2 1 4-3V9"/><path d="M10 15l2 2M13 14l2 2"/></svg><div><strong>Competitive Prices</strong><span>Great value always</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19q0 2-4 2h-2"/></svg><div><strong>Dedicated Support</strong><span>We're here to help</span></div></li>
+        </ul>
+      </div>
+      <a class="scroll-cue" href="#search" aria-label="Scroll to search"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2" width="18" height="28" rx="9"/><path d="M12 8v6" stroke-linecap="round"/><path d="m7 34 5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+
+    <div class="search-panel-wrap" id="search">
+      <div class="container">
+        <form class="search-panel" id="search-form" role="search">
+          <h2>Search cars</h2>
+          <div class="search-grid">
+            <div class="form-group"><label for="s-q">Make or model</label><input class="form-control" id="s-q" type="search" placeholder="e.g. Toyota Hilux" autocomplete="off"></div>
+            <div class="form-group"><label for="s-type">Vehicle type</label><select class="form-control" id="s-type"><option value="">All vehicle types</option></select></div>
+            <div class="form-group"><label for="s-price">Budget</label><select class="form-control" id="s-price"></select></div>
+            <button class="btn btn-primary" type="submit" style="min-height:50px">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="section" id="home-types-section">
+      <div class="container">
+        <div class="section-head"><div><h2>Browse by vehicle type</h2><p>Pick the body style that suits you.</p></div><a class="link-arrow" href="inventory.html">All vehicles</a></div>
+        <div class="type-grid" id="home-types"></div>
+      </div>
+    </section>
+
+    <section class="section soft" id="home-featured-section">
+      <div class="container">
+        <div class="section-head"><div><h2>Featured vehicles</h2><p>Hand-picked by our team.</p></div><a class="link-arrow" href="inventory.html?featured=1">View all</a></div>
+        <div class="vehicle-grid" id="home-featured"></div>
+      </div>
+    </section>
+
+    <section class="section" id="home-latest-section">
+      <div class="container">
+        <div class="section-head"><div><h2>Latest arrivals</h2><p>The newest vehicles added to our stock.</p></div><a class="link-arrow" href="inventory.html?sort=newest">View all</a></div>
+        <div class="vehicle-grid cols-4" id="home-latest"></div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head"><div><h2>Why buy from us</h2></div></div>
+        <div class="feature-grid">
+          <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Carefully selected stock</h3><p>Every vehicle is listed with honest photos, mileage and full specifications.</p></div>
+          <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></div><h3>Clear, upfront prices</h3><p>Prices are shown in USD on every listing, so you can compare with confidence.</p></div>
+          <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5A8.5 8.5 0 1 1 21 12z"/></svg></div><h3>Fast WhatsApp answers</h3><p>Tap Enquire on any vehicle and we receive its details instantly.</p></div>
+          <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></svg></div><h3>Viewings &amp; test drives</h3><p>Message us to arrange a viewing of the vehicle you like.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testimonials-section">
+      <div class="container">
+        <div class="section-head"><div><h2>What our customers say</h2></div></div>
+        <div class="testimonial-grid" id="testimonials"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Questions? Chat with us on WhatsApp</h2><p>Message <strong id="cta-number">+263 787 307 327</strong> for availability, prices and viewings.</p></div>
+          <div class="cta-actions"><a class="btn btn-whatsapp" id="cta-wa" href="#" target="_blank" rel="noopener" data-enquiry data-source="general">WhatsApp us</a><a class="btn btn-outline" id="cta-call" href="#" data-enquiry data-source="call">Call us</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/vehicles.js"></script>
+</body>
+</html>

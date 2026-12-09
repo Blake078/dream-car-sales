@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Dream Car Sales</title>
+  <meta name="description" content="About Dream Car Sales – a vehicle dealership. Browse our stock and enquire on WhatsApp.">
+  <meta name="theme-color" content="#001c47">
+  <meta property="og:title" content="About | Dream Car Sales">
+  <meta property="og:description" content="About Dream Car Sales – a vehicle dealership. Browse our stock and enquire on WhatsApp.">
+  <meta property="og:image" content="assets/images/og-image.png">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-head"><div class="container"><h1>About us</h1><p id="about-tagline"></p></div></div>
+    <section class="section"><div class="container"><div class="prose">
+      <p id="about-text" class="pre-wrap" style="font-size:1.08rem"></p>
+      <h2 style="margin-top:32px">What we sell</h2>
+      <div class="chip-list" id="about-types"></div>
+      <p style="margin-top:28px"><a class="btn btn-primary" href="inventory.html">Browse inventory</a> <a class="btn btn-whatsapp" id="about-wa" href="#" target="_blank" rel="noopener" data-enquiry data-source="general">WhatsApp us</a></p>
+    </div></div></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

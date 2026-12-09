@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Dream Car Sales</title>
+  <meta name="description" content="Contact Dream Car Sales on WhatsApp or phone. Find our opening hours and address.">
+  <meta name="theme-color" content="#001c47">
+  <meta property="og:title" content="Contact | Dream Car Sales">
+  <meta property="og:description" content="Contact Dream Car Sales on WhatsApp or phone. Find our opening hours and address.">
+  <meta property="og:image" content="assets/images/og-image.png">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-head"><div class="container"><h1>Contact us</h1><p>Message us on WhatsApp for the fastest reply.</p></div></div>
+    <section class="section"><div class="container">
+      <div class="contact-grid">
+        <div class="contact-card"><h3>WhatsApp</h3><p class="muted">Availability, prices and viewings.</p><a class="btn btn-whatsapp btn-block" id="c-wa" href="#" target="_blank" rel="noopener" data-enquiry data-source="contact_page"><span id="c-wa-num"></span></a></div>
+        <div class="contact-card"><h3>Call</h3><p class="muted">Prefer to talk? Call us.</p><a class="btn btn-primary btn-block" id="c-call" href="#" data-enquiry data-source="call"><span id="c-call-num"></span></a></div>
+        <div class="contact-card"><h3>Email</h3><p id="c-email"></p><h3 style="margin-top:16px">Follow us</h3><div class="social-list" id="c-social" style="color:var(--navy)"></div></div>
+      </div>
+      <div class="contact-grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="contact-card"><h3>Visit us</h3><p id="c-address"></p><a class="btn btn-ghost btn-sm hidden" id="c-map" href="#" target="_blank" rel="noopener">View on map</a></div>
+        <div class="contact-card"><h3>Opening hours</h3><p id="c-hours"></p></div>
+      </div>
+      <p class="small muted" style="margin-top:16px">Details in [square brackets] are placeholders and will be replaced with the dealership's real information.</p>
+    </div></section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

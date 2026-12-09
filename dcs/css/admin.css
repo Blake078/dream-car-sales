@@ -1,0 +1,126 @@
+/* ==========================================================================
+   DREAM CAR SALES – ADMIN PORTAL STYLES
+   Uses the same colours and spacing as the main website (style.css).
+   ========================================================================== */
+
+body.admin { background: var(--bg-soft); min-height: 100vh; }
+body.auth-pending .admin-main { visibility: hidden; }
+body.auth-pending::before { content: "Checking your login…"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-soft); color: var(--muted); font-size: var(--fs-sm); z-index: 300; }
+
+/* ---------- Top bar ---------- */
+.admin-bar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
+.admin-bar-inner { max-width: 1200px; margin: 0 auto; padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.admin-brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-weight: 700; }
+.admin-brand img { height: 38px; width: auto; }
+.admin-brand span { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em; background: var(--navy); color: #fff; padding: 3px 8px; border-radius: 999px; }
+.admin-nav { display: flex; gap: 4px; order: 3; width: 100%; overflow-x: auto; }
+.admin-nav a { padding: 10px 14px; border-radius: 999px; color: var(--navy); font-weight: 600; font-size: var(--fs-sm); white-space: nowrap; }
+.admin-nav a:hover { background: var(--bg-soft); }
+.admin-nav a.active { background: var(--blue-soft); color: var(--blue-dark); }
+.admin-bar-actions { margin-left: auto; display: flex; gap: 8px; }
+
+.admin-main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
+.admin-main h1 { font-size: 1.6rem; margin-bottom: 4px; }
+.admin-sub { color: var(--muted); margin-bottom: 20px; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+.panel > h2 { font-size: 1.15rem; margin-bottom: 14px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.panel-head h2 { margin: 0; font-size: 1.15rem; }
+
+/* ---------- Login ---------- */
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+.login-card { width: 100%; max-width: 420px; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px; box-shadow: var(--shadow); }
+.login-card .logo { display: block; margin: 0 auto 16px; height: 72px; width: auto; }
+.login-card h1 { text-align: center; font-size: 1.4rem; }
+.login-card p.sub { text-align: center; color: var(--muted); font-size: var(--fs-sm); margin-bottom: 20px; }
+.back-link { display: block; text-align: center; margin-top: 16px; font-size: var(--fs-sm); }
+
+/* ---------- Dashboard ---------- */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--navy); transition: box-shadow var(--ease), border-color var(--ease); }
+.stat:hover { box-shadow: var(--shadow); border-color: var(--blue); color: var(--navy); }
+.stat-num { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+.stat-label { color: var(--muted); font-size: var(--fs-sm); }
+.mini-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); color: var(--text); }
+.mini-row:last-child { border-bottom: none; }
+.mini-row:hover { color: var(--text); background: var(--bg-soft); }
+.mini-thumb { width: 48px; height: 48px; border-radius: 10px; background: var(--bg-soft); overflow: hidden; flex: 0 0 48px; }
+.mini-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.mini-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mini-main strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-main small { color: var(--muted); }
+.quick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Product list ---------- */
+.filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.filter-bar .form-control { padding: 10px 12px; }
+.filter-bar .span-2 { grid-column: 1 / -1; }
+.prow { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: start; }
+.prow:last-child { border-bottom: none; }
+.prow-thumb { width: 72px; height: 72px; border-radius: 12px; background: var(--bg-soft); overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+.prow-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.prow-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.prow-price { grid-column: 2; }
+.prow-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Product form ---------- */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+.form-section { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 18px; }
+.form-section h3 { font-size: 1rem; margin-bottom: 12px; }
+.spec-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+.toggle-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: var(--fs-sm); cursor: pointer; }
+.toggle-row input { width: 22px; height: 22px; accent-color: var(--blue); }
+.upload-drop { display: block; border: 2px dashed #b9cbd2; border-radius: var(--radius); padding: 22px; text-align: center; color: var(--muted); cursor: pointer; transition: border-color var(--ease), background var(--ease); }
+.upload-drop:hover { border-color: var(--blue); background: var(--blue-soft); }
+.upload-drop input { display: none; }
+.image-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.img-tile { position: relative; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-soft); }
+.img-tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.img-tile.pending { border-style: dashed; }
+.img-main, .img-new { position: absolute; top: 6px; left: 6px; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--blue); color: #fff; }
+.img-new { background: var(--warn); }
+.img-tile-actions { display: flex; flex-wrap: wrap; border-top: 1px solid var(--border); background: #fff; }
+.img-tile-actions button { flex: 1; border: none; background: none; padding: 10px 6px; font: inherit; font-size: var(--fs-xs); font-weight: 600; color: var(--navy); cursor: pointer; min-height: 40px; }
+.img-tile-actions button + button { border-left: 1px solid var(--border); }
+.img-tile-actions button[data-img^="remove"] { color: var(--danger); }
+.progress { height: 6px; background: #e3e9ec; }
+.progress > div { height: 100%; width: 0; background: var(--blue); transition: width 0.15s linear; }
+.form-actions { position: sticky; bottom: 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--border); margin: 24px -20px -20px; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-radius: 0 0 var(--radius) var(--radius); }
+#upload-status { color: var(--muted); font-size: var(--fs-sm); }
+
+/* ---------- Categories ---------- */
+.crow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.crow:last-child { border-bottom: none; }
+.crow-actions { display: flex; gap: 8px; }
+.inline-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+/* ---------- Settings ---------- */
+.logo-box { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.logo-box img { height: 72px; width: auto; max-width: 220px; object-fit: contain; border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: #fff; }
+.loc-edit { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; background: var(--bg-soft); }
+.loc-edit-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+.loc-edit-head span { display: flex; gap: 6px; }
+
+@media (min-width: 720px) {
+  .admin-nav { order: 0; width: auto; margin-left: 8px; }
+  .stats { grid-template-columns: repeat(5, 1fr); }
+  .filter-bar { grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; }
+  .filter-bar .span-2 { grid-column: auto; }
+  .prow { grid-template-columns: 80px 1fr 110px auto; align-items: center; }
+  .prow-price { grid-column: auto; text-align: right; }
+  .prow-actions { grid-column: auto; justify-content: flex-end; max-width: 330px; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .form-grid .full { grid-column: 1 / -1; }
+  .image-grid { grid-template-columns: repeat(4, 1fr); }
+  .inline-form { grid-template-columns: 1fr 1.4fr auto; align-items: end; }
+}
+
+/* ---------- Dream Car Sales additions ---------- */
+.stats { grid-template-columns: repeat(2, 1fr); }
+.bar-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 0; align-items: center; font-size: var(--fs-sm); }
+.bar-row .bar { grid-column: 1 / -1; height: 8px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; } .bar-row .bar i { display: block; height: 100%; background: var(--blue); }
+.status-select { padding: 8px 10px; min-height: 38px; border-radius: 999px; font-weight: 700; font-size: var(--fs-sm); }
+.tag-input-hint { font-size: var(--fs-xs); color: var(--muted); }
+.hero-box img { max-width: 100%; width: 320px; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); }
+.img-tile img { object-fit: cover; aspect-ratio: 4 / 3; }
+@media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } .prow-actions { max-width: 420px; } }

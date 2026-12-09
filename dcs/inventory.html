@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory | Dream Car Sales</title>
+  <meta name="description" content="Browse all vehicles at Dream Car Sales. Filter by make, price, year, mileage, transmission and fuel type.">
+  <meta name="theme-color" content="#001c47">
+  <meta property="og:title" content="Inventory | Dream Car Sales">
+  <meta property="og:description" content="Browse all vehicles at Dream Car Sales. Filter by make, price, year, mileage, transmission and fuel type.">
+  <meta property="og:image" content="assets/images/og-image.png">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inventory">
+  <div id="site-header"></div>
+
+  <main>
+    <div class="page-head"><div class="container"><h1>Our inventory</h1><p>Search and filter our vehicles. Enquire on WhatsApp in one tap.</p></div></div>
+    <div class="container">
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Filters">
+          <button type="button" class="btn btn-ghost btn-block filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters-body">Filters</button>
+          <div class="filters-body" id="filters-body">
+            <div class="filter-group"><h4>Vehicle type</h4><select class="form-control" id="f-type" aria-label="Vehicle type"></select></div>
+            <div class="filter-group"><h4>Make</h4><select class="form-control" id="f-make" aria-label="Make"><option value="">All makes</option></select></div>
+            <div class="filter-group"><h4>Price (USD)</h4><div class="range-row"><input class="form-control" id="f-min-price" type="number" inputmode="numeric" min="0" placeholder="Min" aria-label="Minimum price"><input class="form-control" id="f-max-price" type="number" inputmode="numeric" min="0" placeholder="Max" aria-label="Maximum price"></div></div>
+            <div class="filter-group"><h4>Year</h4><div class="range-row"><select class="form-control" id="f-min-year" aria-label="From year"></select><select class="form-control" id="f-max-year" aria-label="To year"></select></div></div>
+            <div class="filter-group"><h4>Mileage</h4><select class="form-control" id="f-max-mileage" aria-label="Maximum mileage"></select></div>
+            <div class="filter-group"><h4>Transmission</h4><div class="chip-list" id="f-trans"></div></div>
+            <div class="filter-group"><h4>Fuel type</h4><div class="chip-list" id="f-fuel"></div></div>
+            <div class="filter-group"><h4>Condition</h4><div class="chip-list" id="f-cond"></div></div>
+            <div class="filter-group"><label class="check-row"><input type="checkbox" id="f-available"> Available vehicles only</label><label class="check-row"><input type="checkbox" id="f-featured"> Featured only</label></div>
+            <button type="button" class="btn btn-outline btn-sm btn-block" id="clear-filters">Clear all filters</button>
+          </div>
+        </aside>
+        <section aria-label="Vehicles">
+          <div class="toolbar">
+            <form id="search-form" style="flex:1;min-width:200px" role="search"><label class="sr-only" for="f-q">Search by make or model</label><input class="search-input" id="f-q" type="search" placeholder="Search make or model, e.g. Toyota Hilux" autocomplete="off"></form>
+            <div style="display:flex;align-items:center;gap:8px"><label class="small muted" for="sort-select">Sort</label>
+              <select class="form-control" id="sort-select" style="width:auto;padding:10px 12px"><option value="newest">Newest first</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="year_desc">Year: newest</option><option value="mileage_asc">Mileage: lowest</option></select></div>
+          </div>
+          <div class="result-count" id="result-count" aria-live="polite" style="margin-bottom:12px"></div>
+          <div id="inv-status"></div>
+          <div class="vehicle-grid" id="inv-grid"></div>
+          <div class="load-more-wrap hidden" id="load-more-wrap"><button type="button" class="btn btn-outline" id="load-more">Load more</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/vehicles.js"></script>
+</body>
+</html>

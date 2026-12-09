@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicles | Dream Car Sales Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#001c47">
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin auth-pending" data-admin="vehicles">
+  <div id="admin-shell"></div>
+  <main class="admin-main">
+    <div id="auth-message"></div>
+    <div id="page-alert"></div>
+
+    <!-- ===================== VEHICLE LIST ===================== -->
+    <div id="vehicle-list-wrap">
+      <div class="panel-head" style="margin-bottom:6px">
+        <div><h1>Inventory</h1><p class="admin-sub" style="margin:0" id="v-count"></p></div>
+        <button class="btn btn-primary" type="button" id="add-vehicle">+ Add vehicle</button>
+      </div>
+      <section class="panel">
+        <div class="filter-bar">
+          <input class="form-control span-2" id="f-search" type="search" placeholder="Search make or model…" aria-label="Search vehicles">
+          <select class="form-control" id="f-status" aria-label="Filter by availability"><option value="">All availability</option><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select>
+          <select class="form-control" id="f-visible" aria-label="Filter by visibility"><option value="">Shown &amp; hidden</option><option value="shown">Shown on website</option><option value="hidden">Hidden</option></select>
+          <select class="form-control" id="f-type" aria-label="Filter by vehicle type"><option value="">All types</option></select>
+          <select class="form-control" id="f-featured" aria-label="Filter by featured"><option value="">Featured or not</option><option value="yes">Featured only</option></select>
+          <button class="btn btn-ghost btn-sm" type="button" id="clear-filters">Clear</button>
+        </div>
+        <div id="vehicle-list"><div class="skeleton" style="min-height:160px"></div></div>
+      </section>
+    </div>
+
+    <!-- ===================== VEHICLE FORM ===================== -->
+    <div id="vehicle-form-wrap" class="hidden">
+      <h1 id="form-title">Add vehicle</h1>
+      <p class="admin-sub">Fields marked * are required. Everything else is optional.</p>
+      <div id="form-errors"></div>
+      <form id="vehicle-form" class="panel" novalidate>
+        <div class="form-grid">
+          <div class="form-group"><label for="v-make">Make *</label><input class="form-control" id="v-make" type="text" maxlength="60" list="make-list" placeholder="e.g. Toyota" autocomplete="off"><datalist id="make-list"></datalist></div>
+          <div class="form-group"><label for="v-model">Model *</label><input class="form-control" id="v-model" type="text" maxlength="80" placeholder="e.g. Hilux"></div>
+          <div class="form-group"><label for="v-variant">Variant / trim</label><input class="form-control" id="v-variant" type="text" maxlength="80" placeholder="e.g. 2.4 GD-6 Raider"></div>
+          <div class="form-group"><label for="v-year">Year of manufacture *</label><input class="form-control" id="v-year" type="number" inputmode="numeric" min="1950" step="1" placeholder="2019"></div>
+          <div class="form-group"><label for="v-price">Price (USD) *</label><input class="form-control" id="v-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="28500"></div>
+          <div class="form-group"><label for="v-old-price">Previous price (USD)</label><input class="form-control" id="v-old-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Leave empty if no discount"><span class="hint">Shown crossed out. Must be higher than the price.</span></div>
+          <div class="form-group"><label for="v-mileage">Mileage (km)</label><input class="form-control" id="v-mileage" type="number" inputmode="numeric" min="0" step="1" placeholder="85000"></div>
+          <div class="form-group"><label for="v-engine">Engine capacity (cc)</label><input class="form-control" id="v-engine" type="number" inputmode="numeric" min="50" step="1" placeholder="2393"><span class="hint">1.5 litre = 1500 cc</span></div>
+          <div class="form-group"><label for="v-trans">Transmission *</label><select class="form-control" id="v-trans"><option value="automatic">Automatic</option><option value="manual">Manual</option></select></div>
+          <div class="form-group"><label for="v-fuel">Fuel type *</label><select class="form-control" id="v-fuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="hybrid">Hybrid</option><option value="electric">Electric</option></select></div>
+          <div class="form-group"><label for="v-condition">Condition *</label><select class="form-control" id="v-condition"><option value="used">Used</option><option value="new">New</option></select></div>
+          <div class="form-group"><label for="v-type">Vehicle type *</label><select class="form-control" id="v-type"></select></div>
+          <div class="form-group"><label for="v-color">Colour</label><input class="form-control" id="v-color" type="text" maxlength="40" placeholder="e.g. White"></div>
+          <div class="form-group"><label for="v-drive">Drive</label><input class="form-control" id="v-drive" type="text" maxlength="40" list="drive-list" placeholder="e.g. 4WD"><datalist id="drive-list"><option value="2WD"><option value="4WD"><option value="AWD"><option value="FWD"><option value="RWD"></datalist></div>
+          <div class="form-group"><label for="v-seats">Seats</label><input class="form-control" id="v-seats" type="number" inputmode="numeric" min="1" step="1" placeholder="5"></div>
+          <div class="form-group full"><label for="v-desc">Description</label><textarea class="form-control" id="v-desc" placeholder="Tell customers about the vehicle…"></textarea></div>
+          <div class="form-group full"><label for="v-features">Features</label><textarea class="form-control" id="v-features" style="min-height:90px" placeholder="One feature per line, e.g.&#10;Air conditioning&#10;Bluetooth"></textarea><span class="hint">One feature per line.</span></div>
+        </div>
+
+        <div class="form-section">
+          <h3>Extra specifications</h3>
+          <p class="small muted">Optional extra lines, e.g. <em>Doors</em> → <em>4</em>. Empty lines are ignored.</p>
+          <div id="spec-rows"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="add-spec">+ Add a specification</button>
+        </div>
+
+        <div class="form-section">
+          <h3>Photos</h3>
+          <p class="small muted">JPG, PNG or WebP. Large phone photos are shrunk automatically before upload. The first photo is the main photo.</p>
+          <label class="upload-drop" for="v-files"><strong>Tap to choose photos</strong><br><span class="small">You can pick several at once</span>
+            <input id="v-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <div id="image-errors" style="margin-top:12px"></div>
+          <div class="small muted" id="image-count" style="margin-top:10px"></div>
+          <div class="image-grid" id="image-grid"></div>
+        </div>
+
+        <div class="form-section">
+          <h3>Availability &amp; visibility</h3>
+          <div class="form-grid">
+            <div class="form-group"><label for="v-avail">Availability</label><select class="form-control" id="v-avail"><option value="available">Available</option><option value="reserved">Reserved</option><option value="sold">Sold</option></select></div>
+            <div class="form-group"><label class="toggle-row"><input type="checkbox" id="v-published" checked> Show on the website</label><span class="hint">Untick to hide this vehicle from customers.</span></div>
+            <div class="form-group"><label class="toggle-row"><input type="checkbox" id="v-featured"> Featured vehicle</label><span class="hint">Shown in "Featured vehicles" on the home page.</span></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="save-vehicle">Save vehicle</button>
+          <button class="btn btn-ghost" type="button" id="cancel-form">Cancel</button>
+          <span id="upload-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

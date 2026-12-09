@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vehicle types | Dream Car Sales Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#001c47">
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin auth-pending" data-admin="types">
+  <div id="admin-shell"></div>
+  <main class="admin-main">
+    <h1>Vehicle types</h1>
+    <p class="admin-sub">These power "Browse by vehicle type" and the filters (SUV, Sedan, Pickup…).</p>
+    <div id="auth-message"></div>
+    <div id="page-alert"></div>
+    <section class="panel">
+      <h2>Add a vehicle type</h2>
+      <form id="type-form" class="inline-form" novalidate>
+        <div class="form-group" style="margin:0"><label for="t-name">Name</label><input class="form-control" id="t-name" type="text" maxlength="80" placeholder="e.g. Luxury"></div>
+        <div class="form-group" style="margin:0"><label for="t-desc">Short description (optional)</label><input class="form-control" id="t-desc" type="text" maxlength="200"></div>
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+    </section>
+    <section class="panel"><h2>All vehicle types</h2><div id="type-list"><div class="skeleton" style="min-height:120px"></div></div></section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

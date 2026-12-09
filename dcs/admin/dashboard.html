@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | Dream Car Sales Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#001c47">
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin auth-pending" data-admin="dashboard">
+  <div id="admin-shell"></div>
+  <main class="admin-main">
+    <h1>Dashboard</h1>
+    <p class="admin-sub">A quick look at your dealership website.</p>
+    <div id="auth-message"></div>
+    <div id="page-alert"></div>
+    <div class="stats" id="stats"><div class="skeleton" style="min-height:90px"></div><div class="skeleton" style="min-height:90px"></div></div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Quick actions</h2></div>
+      <div class="quick-actions">
+        <a class="btn btn-primary" href="vehicles.html?new=1">+ Add vehicle</a>
+        <a class="btn btn-ghost" href="vehicles.html">Manage inventory</a>
+        <a class="btn btn-ghost" href="types.html">Vehicle types</a>
+        <a class="btn btn-ghost" href="settings.html">Dealership settings</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>WhatsApp &amp; call enquiries</h2></div>
+      <div class="stats" id="enq-stats"></div>
+      <p class="small muted" style="margin:0">These count how many times visitors tapped a WhatsApp or Call button. They cannot see the actual WhatsApp conversation.</p>
+    </section>
+
+    <div class="two-col">
+      <section class="panel"><div class="panel-head"><h2>Most enquired (last 30 days)</h2></div><div id="top-vehicles"></div></section>
+      <section class="panel"><div class="panel-head"><h2>Recent enquiries</h2></div><div id="recent-enq"></div></section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Recently added vehicles</h2><a class="link-arrow" href="vehicles.html">All vehicles</a></div>
+      <div id="recent"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
