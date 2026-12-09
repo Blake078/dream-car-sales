@@ -7,7 +7,7 @@
      1. PASTE_YOUR_PROJECT_URL_HERE      -> your Supabase "Project URL"
      2. PASTE_YOUR_ANON_PUBLIC_KEY_HERE  -> your Supabase "anon public" key
         (newer projects call it the "publishable" key)
-
+   
    WHERE TO FIND THEM: Supabase -> your project -> Project Settings (gear)
    -> API.   Project URL looks like  https://abcdefghijklmnop.supabase.co
              anon key starts with     eyJ...   or   sb_publishable_...
@@ -18,8 +18,8 @@
    ========================================================================== */
 
 window.DCS_CONFIG = {
-  SUPABASE_URL: "PASTE_YOUR_PROJECT_URL_HERE",
-  SUPABASE_ANON_KEY: "PASTE_YOUR_ANON_PUBLIC_KEY_HERE",
+  SUPABASE_URL: "https://fwkiixbvbtwptllmrabh.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3a2lpeGJ2YnR3cHRsbG1yYWJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4NDkwNDMsImV4cCI6MjExMjQyNTA0M30.rSXmvemOrt0ucjeexN8rGdasBSGGBOMJKUym8sALDJE",
 
   // Storage bucket for vehicle photos (created by database/storage-policies.sql).
   STORAGE_BUCKET: "vehicle-images",
