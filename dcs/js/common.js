@@ -19,8 +19,8 @@
     instagram: "[@dreamcarsales]",
     facebook: "[dreamcarsales]",
     tiktok: "[@dreamcarsales]",
-    hero_title: "Premium Cars. Better Deals.",
-    hero_subtitle: "Discover a wide range of quality new and pre-owned vehicles at unbeatable prices.",
+    hero_title: "Find your next car. Great deals, right here.",
+    hero_subtitle: "Browse quality vehicles, compare clear prices and speak directly with our team.",
     hero_image_url: "",
     about_text: "Dream Car Sales is a vehicle dealership. Browse our stock online, see photos, prices and full specifications, and message us on WhatsApp to ask questions or arrange a viewing.\n\nOur team will gladly help you find the right vehicle for your needs and budget.",
     testimonials: [
@@ -73,7 +73,7 @@
     return { instagram: "https://instagram.com/", facebook: "https://facebook.com/", tiktok: "https://tiktok.com/@" }[kind] + h;
   };
 
-  DCS.logoUrl = function () { return document.body.getAttribute("data-page") === "home" ? "assets/logo/logo-light.png" : "assets/logo/logo.png"; };
+  DCS.logoUrl = function () { return "assets/logo/logo.png"; };
   DCS.defaultHero = "assets/images/hero-default.jpg";
   DCS.vehicleName = function (v) { return [v.year, v.make, v.model].filter(Boolean).join(" "); };
   DCS.vehicleFullName = function (v) { return [DCS.vehicleName(v), v.variant].filter(Boolean).join(" "); };

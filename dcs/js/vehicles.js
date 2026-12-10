@@ -106,15 +106,14 @@
   /* ================= HOME ================= */
   function initHome() {
     var heroTitle = document.getElementById("hero-title"), heroSub = document.getElementById("hero-subtitle");
-    var heroBg = document.getElementById("hero-bg"), heroTitle2 = document.getElementById("hero-title-2");
+    var heroTitle2 = document.getElementById("hero-title-2");
     function applyText() {
       var s = DCS.settings;
-      /* Headline: the first sentence is white, anything after it is shown in blue italics */
-      var m = String(s.hero_title || "").match(/^(.*?[.!?])\s+(.+)$/);
-      heroTitle.textContent = m ? m[1] : s.hero_title; heroTitle2.textContent = m ? m[2] : "";
+      /* Preserve a new default headline for installations that still have the starter copy saved. */
+      var headline = s.hero_title === "Premium Cars. Better Deals." ? "Find your next car. Great deals, right here." : s.hero_title;
+      var m = String(headline || "").match(/^(.*?[.!?])\s+(.+)$/);
+      heroTitle.textContent = m ? m[1] : headline; heroTitle2.textContent = m ? m[2] : "";
       heroSub.textContent = s.hero_subtitle;
-      var img = s.hero_image_url || DCS.defaultHero;
-      heroBg.style.backgroundImage = 'url("' + String(img).replace(/"/g, "%22") + '")';
       var wa = DCS.waLink(s.whatsapp_primary, DCS.generalMessage());
       ["hero-wa", "cta-wa"].forEach(function (id) { var a = document.getElementById(id); if (a) a.href = wa; });
       var call = document.getElementById("cta-call"); if (call) call.href = DCS.telLink(s.phone || s.whatsapp_primary);
